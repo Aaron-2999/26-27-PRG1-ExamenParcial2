@@ -18,34 +18,44 @@ public class Examen {
             comprovarInput(posicionCursor, mundo, rangoMapa, continuar);
             limpiarPantalla();
         }while(continuar);
-
+        System.out.println("int[][] mundo = {");
+        for (int fila = 0; fila < mundo.length; fila++){
+            System.out.print("    {");
+            for (int columna = 0; columna < mundo[fila].length; columna++){
+                System.out.print(" " + mundo[fila][columna] + ",");
+            }
+            System.out.println();
+        }
     }
     static void comprovarInput(int[] posicionCursor, int[][] mundo, int[] rangoMapa, boolean continuar) {
         final int FILA = 0;
         final int COLUMNA = 1;
         Scanner scanner = new Scanner(System.in);
-        String input;
-        input = scanner.next();
+        String inputLetras;
+        int input;
         int materialActual = 0;
-        if(input.equals("w") && posicionCursor[FILA] > 0){
+        inputLetras = scanner.nextLine();
+        System.out.println("Selecciona un material (0-3)");
+        input = scanner.nextInt();
+        if(inputLetras.equals("w") && posicionCursor[FILA] > 0){
             posicionCursor[FILA]--;
-        }else if(input.equals("s") && posicionCursor[FILA] < rangoMapa[FILA]-1){
+        }else if(inputLetras.equals("s") && posicionCursor[FILA] < rangoMapa[FILA]-1){
             posicionCursor[FILA]++;
-        }else if(input.equals("a") && posicionCursor[COLUMNA] > 0){
+        }else if(inputLetras.equals("a") && posicionCursor[COLUMNA] > 0){
             posicionCursor[COLUMNA]--;
-        }else if(input.equals("d") && posicionCursor[COLUMNA] < rangoMapa[COLUMNA]-1){
+        }else if(inputLetras.equals("d") && posicionCursor[COLUMNA] < rangoMapa[COLUMNA]-1){
             posicionCursor[COLUMNA]++;
-        }else if(input.equals("e")){
+        }else if(inputLetras.equals("e")){
             mundo[posicionCursor[FILA]][posicionCursor[COLUMNA]] = materialActual;
-        }else if(input.equals("q")){
+        }else if(inputLetras.equals("q")){
             continuar = false;
-        }else if(input.equals("0")){
+        }else if(input == 0){
             materialActual = 0;
-        }else if(input.equals("1")){
+        }else if(input == 1){
             materialActual = 1;
-        }else if(input.equals("2")){
+        }else if(input == 2){
             materialActual = 2;
-        }else if(input.equals("3")){
+        }else if(input == 3){
             materialActual = 3;
         }
 
@@ -71,8 +81,10 @@ public class Examen {
         }
         System.out.println("Contador de materiales:");
         for (int i = 0; i < materiales.length; i++) {
-            System.out.println(materiales[i] + ": " + contadorMateriales[i]);
+            System.out.print(materiales[i] + ": " + contadorMateriales[i] + " | ");
         }
+        System.out.println();
+        System.out.println("WASD mover . 0-3 materiales . E poner . Q salir");
     }
 
     static void limpiarPantalla() {
